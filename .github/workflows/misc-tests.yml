@@ -27,7 +27,7 @@ jobs:
       - name: Install seccomp dependencies
         run: |
           sudo apt-get -y --no-install-recommends install libseccomp-dev
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Test sandbox configuration
         run: |
           ./tests/ci/run_presandbox_tests.sh
@@ -96,11 +96,11 @@ jobs:
       - if: ${{ matrix.os == 'windows-latest' }}
         name: Install NASM
         uses: ilammy/setup-nasm@v1.5.1
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version: '>=1.18'
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           path: "path has spaces/aws-lc"
       - uses: ilammy/msvc-dev-cmd@v1
@@ -138,11 +138,11 @@ jobs:
     if: github.repository_owner == 'aws'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Check for git tag
@@ -154,7 +154,7 @@ jobs:
         image:linux-5.0
         instance-size:large
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Login to Amazon ECR
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
